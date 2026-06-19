@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Taylored Literary Agency — Where celebrity stories are told and best sellers are born. From concept to the New York Times Best Sellers List.">
+  <title>Taylored Literary Agency</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700;1,800&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --ink:        oklch(11% 0.009 48);
+      --ink-raised: oklch(16% 0.009 48);
+      --ink-border: oklch(24% 0.009 48);
+      --paper:      oklch(96% 0.006 58);
+      --paper-dim:  oklch(89% 0.007 58);
+
+      --on-ink:     oklch(93% 0.007 54);
+      --on-ink-mid: oklch(68% 0.007 54);
+      --on-ink-dim: oklch(50% 0.007 54);
+      --on-paper:   oklch(13% 0.009 48);
+      --on-paper-mid: oklch(36% 0.008 48);
+      --on-paper-dim: oklch(52% 0.007 48);
+
+      --accent:     oklch(70% 0.090 80);
+      --accent-hi:  oklch(77% 0.098 80);
+      --accent-lo:  oklch(56% 0.068 80);
+
+      --ff-display: 'Spectral', Georgia, 'Times New Roman', serif;
+      --ff-body:    'Barlow', system-ui, -apple-system, sans-serif;
+
+      --ease-expo:  cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+      --nav-h: 76px;
+      --max-w: 1200px;
+      --gutter: clamp(24px, 5.5vw, 88px);
+    }
+
+    /* ─── RESET ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--ff-body);
+      font-weight: 300;
+      color: var(--on-ink);
+      background: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      font-optical-sizing: auto;
+    }
+    img { display: block; max-width: 100%; }
+    ul { list-style: none; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── UTILITY ────────────────────────────────────────────── */
+    .eyebrow {
+      font-family: var(--ff-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .section-title {
+      font-family: var(--ff-display);
+      font-optical-sizing: auto;
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+      color: var(--on-ink);
+    }
+
+    .section-title--light { color: var(--on-paper); }
+
+    .body-text {
+      font-family: var(--ff-body);
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.82;
+      color: var(--on-ink-mid);
+    }
+
+    .body-text--light { color: var(--on-paper-mid); }
+
+    .body-text p + p { margin-top: 1.4em; }
+
+    /* ─── SCROLL REVEALS ─────────────────────────────────────── */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(28px);
+      transition:
+        opacity 750ms var(--ease-expo),
+        transform 750ms var(--ease-expo);
+    }
+    [data-reveal].is-visible { opacity: 1; transform: none; }
+
+    [data-reveal="delay-1"] { transition-delay: 80ms; }
+    [data-reveal="delay-2"] { transition-delay: 160ms; }
+    [data-reveal="delay-3"] { transition-delay: 240ms; }
+    [data-reveal="delay-4"] { transition-delay: 320ms; }
+
+    /* ─── NAV ────────────────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--gutter);
+      transition:
+        background 400ms var(--ease-quart),
+        border-color 400ms var(--ease-quart);
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav.is-scrolled {
+      background: var(--ink);
+      border-color: var(--ink-border);
+    }
+
+    .nav-logo { height: 50px; width: auto; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-ink);
+      opacity: 0.6;
+      transition: opacity 180ms;
+    }
+    .nav-links a:hover { opacity: 1; }
+
+    .nav-cta {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--on-ink);
+      border: 1px solid oklch(45% 0.007 54);
+      padding: 10px 22px;
+      transition: border-color 200ms, color 200ms;
+    }
+    .nav-cta:hover { border-color: var(--on-ink); }
+
+    /* Mobile toggle */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      color: var(--on-ink);
+    }
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: currentColor;
+      transition: transform 280ms var(--ease-quart), opacity 200ms;
+    }
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* Mobile overlay */
+    .nav-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 199;
+      background: var(--ink);
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0 var(--gutter);
+      gap: 40px;
+    }
+    .nav-drawer.is-open { display: flex; }
+    .nav-drawer a {
+      font-family: var(--ff-display);
+      font-optical-sizing: auto;
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      font-weight: 700;
+      color: var(--on-ink);
+      opacity: 0.75;
+      transition: opacity 200ms;
+    }
+    .nav-drawer a:hover { opacity: 1; }
+
+    /* ─── HERO ───────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: var(--nav-h) var(--gutter) clamp(56px, 9vh, 100px);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('./nashville-skyline.webp');
+      background-size: cover;
+      background-position: center 38%;
+      will-change: transform;
+      transform: scale(1.06);
+      transition: transform 9s cubic-bezier(0.0, 0.0, 0.2, 1);
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          to top,
+          oklch(10% 0.009 48 / 0.96) 0%,
+          oklch(10% 0.009 48 / 0.62) 45%,
+          oklch(10% 0.009 48 / 0.38) 100%
+        );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .hero-headline {
+      font-family: var(--ff-display);
+      font-optical-sizing: auto;
+      font-size: clamp(2.8rem, 6.2vw, 5.8rem);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      color: var(--on-ink);
+      text-wrap: balance;
+      margin-bottom: 32px;
+      opacity: 0;
+      transform: translateY(28px);
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+      font-weight: 300;
+      line-height: 1.72;
+      color: var(--on-ink-mid);
+      max-width: 480px;
+      margin-bottom: 52px;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .btn-primary {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--accent);
+      padding: 15px 38px;
+      transition: background 240ms var(--ease-quart);
+    }
+    .btn-primary:hover { background: var(--accent-hi); }
+
+    .btn-ghost {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-ink-mid);
+      border-bottom: 1px solid oklch(40% 0.007 54);
+      padding-bottom: 2px;
+      transition: color 200ms, border-color 200ms;
+    }
+    .btn-ghost:hover { color: var(--on-ink); border-color: var(--on-ink); }
+
+    .hero-cities {
+      position: absolute;
+      bottom: clamp(28px, 5vh, 52px);
+      right: var(--gutter);
+      z-index: 1;
+      font-size: 0.62rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-ink-dim);
+      opacity: 0;
+    }
+
+    /* Hero load animations */
+    .hero-loaded .hero-bg { transform: scale(1); }
+    .hero-loaded .hero-eyebrow { animation: a-up 700ms 200ms var(--ease-expo) both; }
+    .hero-loaded .hero-headline { animation: a-up 850ms 380ms var(--ease-expo) both; }
+    .hero-loaded .hero-sub     { animation: a-up 700ms 580ms var(--ease-expo) both; }
+    .hero-loaded .hero-actions { animation: a-up 650ms 740ms var(--ease-expo) both; }
+    .hero-loaded .hero-cities  { animation: a-fade 700ms 960ms var(--ease-quart) both; }
+
+    @keyframes a-up   { to { opacity: 1; transform: translateY(0); } }
+    @keyframes a-fade { to { opacity: 1; } }
+
+    /* ─── ABOUT ──────────────────────────────────────────────── */
+    .about {
+      background: var(--ink-raised);
+      padding: clamp(80px, 11vw, 152px) var(--gutter);
+    }
+
+    .about-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: clamp(48px, 7vw, 108px);
+      align-items: start;
+    }
+
+    .about-portrait-wrap {
+      position: relative;
+    }
+
+    .about-portrait-img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .about-portrait-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 32px 24px 24px;
+      background: linear-gradient(transparent, oklch(10% 0.009 48 / 0.88));
+    }
+
+    .portrait-name {
+      font-family: var(--ff-display);
+      font-optical-sizing: auto;
+      font-size: 1.05rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--on-ink);
+      line-height: 1.2;
+    }
+
+    .portrait-role {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 6px;
+    }
+
+    .about-copy {
+      padding-top: clamp(8px, 3vw, 48px);
+    }
+
+    .about-copy .eyebrow { margin-bottom: 20px; }
+    .about-copy .section-title { margin-bottom: 36px; }
+    .about-copy .body-text { max-width: 60ch; }
+
+    /* ─── APPROACH ───────────────────────────────────────────── */
+    .approach {
+      background: var(--paper);
+      padding: clamp(80px, 11vw, 152px) var(--gutter);
+    }
+
+    .approach-inner { max-width: var(--max-w); margin: 0 auto; }
+
+    .approach-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 7vw, 108px);
+      align-items: end;
+      margin-bottom: clamp(56px, 9vw, 108px);
+    }
+
+    .approach-header .eyebrow { margin-bottom: 18px; }
+
+    .approach-intro {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.82;
+      color: var(--on-paper-dim);
+      max-width: 52ch;
+      padding-bottom: 4px;
+    }
+
+    .approach-steps { border-top: 1px solid var(--paper-dim); }
+
+    .approach-step {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: start;
+      padding: clamp(36px, 5vw, 60px) 0;
+      border-bottom: 1px solid var(--paper-dim);
+    }
+
+    .step-num {
+      font-family: var(--ff-display);
+      font-optical-sizing: auto;
+      font-size: clamp(3rem, 5.5vw, 4.8rem);
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+      padding-top: 4px;
+    }
+
+    .step-body { padding-top: clamp(6px, 1vw, 14px); }
+
+    .step-title {
+      font-family: var(--ff-display);
+      font-optical-sizing: auto;
+      font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+      font-weight: 700;
+      color: var(--on-paper);
+      line-height: 1.18;
+      margin-bottom: 14px;
+      text-wrap: balance;
+    }
+
+    .step-text {
+      font-size: 0.94rem;
+      font-weight: 300;
+      line-height: 1.82;
+      color: var(--on-paper-mid);
+      max-width: 56ch;
+    }
+
+    /* ─── SPECIALTY ──────────────────────────────────────────── */
+    .specialty {
+      background: var(--ink-raised);
+      padding: clamp(80px, 11vw, 152px) var(--gutter);
+    }
+
+    .specialty-inner { max-width: var(--max-w); margin: 0 auto; }
+
+    .specialty-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 7vw, 108px);
+      align-items: end;
+      margin-bottom: clamp(56px, 8vw, 96px);
+    }
+
+    .specialty-header .eyebrow { margin-bottom: 18px; }
+
+    .specialty-intro {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.82;
+      color: var(--on-ink-mid);
+      max-width: 52ch;
+      padding-bottom: 4px;
+    }
+
+    .specialty-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--ink-border);
+    }
+
+    .specialty-cell {
+      background: var(--ink-raised);
+      padding: clamp(28px, 3.5vw, 44px) clamp(24px, 3vw, 36px);
+    }
+
+    .specialty-cell-title {
+      font-family: var(--ff-display);
+      font-optical-sizing: auto;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--on-ink);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .specialty-cell-desc {
+      font-size: 0.875rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--on-ink-dim);
+    }
+
+    /* ─── RESULTS ────────────────────────────────────────────── */
+    .results {
+      background: var(--ink);
+      padding: clamp(80px, 11vw, 152px) var(--gutter);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .results-bg-word {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--ff-display);
+      font-optical-sizing: auto;
+      font-size: clamp(100px, 19vw, 230px);
+      font-weight: 900;
+      color: var(--ink-raised);
+      letter-spacing: -0.05em;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .results-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .results-inner .eyebrow { margin-bottom: 36px; }
+
+    .results-pullquote {
+      font-family: var(--ff-display);
+      font-optical-sizing: auto;
+      font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.52;
+      color: var(--on-ink);
+      max-width: 780px;
+      margin: 0 auto 48px;
+    }
+
+    .results-body { max-width: 65ch; margin: 0 auto; }
+
+    /* ─── CONTACT ────────────────────────────────────────────── */
+    .contact {
+      background: var(--paper);
+      padding: clamp(80px, 11vw, 152px) var(--gutter);
+    }
+
+    .contact-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(48px, 7vw, 120px);
+    }
+
+    .contact-left .eyebrow { margin-bottom: 20px; }
+    .contact-left .section-title { margin-bottom: 28px; }
+
+    .contact-note {
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--on-paper-mid);
+      max-width: 48ch;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--on-paper-dim);
+    }
+
+    .form-control {
+      font-family: var(--ff-body);
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--on-paper);
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid oklch(70% 0.006 58);
+      padding: 10px 0;
+      outline: none;
+      transition: border-color 200ms;
+      width: 100%;
+      resize: none;
+      line-height: 1.6;
+    }
+    .form-control::placeholder { color: var(--on-paper-dim); opacity: 0.6; }
+    .form-control:focus { border-bottom-color: var(--on-paper); }
+
+    textarea.form-control { min-height: 112px; }
+
+    .btn-submit {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: var(--ff-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--paper);
+      background: var(--on-paper);
+      border: none;
+      padding: 15px 40px;
+      cursor: pointer;
+      transition: background 240ms var(--ease-quart);
+    }
+    .btn-submit:hover { background: var(--ink-raised); }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      border-top: 1px solid var(--ink-border);
+      padding: clamp(36px, 5vw, 52px) var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-logo { height: 26px; width: auto; }
+
+    .footer-copy {
+      font-size: 0.68rem;
+      font-weight: 300;
+      color: var(--on-ink-dim);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-cities {
+      font-size: 0.62rem;
+      font-weight: 400;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--on-ink-dim);
+    }
+
+    /* ─── REDUCED MOTION ─────────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal],
+      .hero-eyebrow, .hero-headline, .hero-sub,
+      .hero-actions, .hero-cities {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .hero-bg { transition: none !important; transform: scale(1) !important; }
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 960px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-toggle { display: flex; }
+
+      .about-inner { grid-template-columns: 1fr; }
+      .about-portrait-wrap { max-width: 400px; }
+
+      .approach-header { grid-template-columns: 1fr; }
+
+      .specialty-header { grid-template-columns: 1fr; }
+      .specialty-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .contact-inner { grid-template-columns: 1fr; }
+
+      .hero-actions { justify-content: center; gap: 18px; }
+
+      .hero-cities {
+        left: 0;
+        right: 0;
+        text-align: center;
+        bottom: 25px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .approach-step { grid-template-columns: 72px 1fr; gap: 20px; }
+      .step-num { font-size: 2.6rem; }
+
+      .specialty-grid { grid-template-columns: 1fr; }
+
+      footer { flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+
+      .btn-submit { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ─────────────────────────────────────────── -->
+  <nav class="nav" id="mainNav" aria-label="Primary navigation">
+    <a href="#" aria-label="Taylored Literary Agency — return to top">
+      <img src="./Taylored Lit Logo White.avif" alt="Taylored Literary Agency" class="nav-logo">
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#about">About</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#specialty">Specialty</a></li>
+      <li><a href="#results">Results</a></li>
+    </ul>
+
+    <a href="#contact" class="nav-cta">Start a Conversation</a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open navigation menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <nav class="nav-drawer" id="navDrawer" aria-label="Mobile navigation" aria-hidden="true">
+    <a href="#about"     class="drawer-link">About</a>
+    <a href="#approach"  class="drawer-link">Approach</a>
+    <a href="#specialty" class="drawer-link">Specialty</a>
+    <a href="#results"   class="drawer-link">Results</a>
+    <a href="#contact"   class="drawer-link">Contact</a>
+  </nav>
+
+
+  <!-- ── HERO ──────────────────────────────────────────────── -->
+  <section class="hero" aria-label="Hero">
+    <div class="hero-bg" role="img" aria-label="Nashville skyline at dusk"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow eyebrow">Taylored Literary Agency</p>
+
+      <h1 class="hero-headline">
+        Where Celebrity Stories Are Told and Best Sellers Are Born
+      </h1>
+
+      <p class="hero-sub">
+        From concept to the New York Times Best Sellers List,
+        for authors with platforms that matter.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Start a Conversation</a>
+        <a href="#approach" class="btn-ghost">Our Approach</a>
+      </div>
+    </div>
+
+    <p class="hero-cities" aria-label="Office locations">
+      LA &nbsp;&middot;&nbsp; Nashville &nbsp;&middot;&nbsp; Dallas &nbsp;&middot;&nbsp; New York
+    </p>
+  </section>
+
+
+  <!-- ── ABOUT ──────────────────────────────────────────────── -->
+  <section class="about" id="about" aria-labelledby="about-heading">
+    <div class="about-inner">
+
+      <div class="about-portrait-wrap" data-reveal>
+        <img
+          src="./Anthony Taylored Lit.avif"
+          alt="Anthony Taylor, Founder of Taylored Literary Agency"
+          class="about-portrait-img"
+          loading="lazy"
+        >
+        <div class="about-portrait-caption">
+          <p class="portrait-name">Anthony Taylor</p>
+          <p class="portrait-role">Founder &amp; Principal Agent</p>
+        </div>
+      </div>
+
+      <div class="about-copy">
+        <p class="eyebrow" data-reveal>Who We Are</p>
+        <h2 class="section-title" id="about-heading" data-reveal="delay-1">
+          Where Publishing<br>Meets Platform
+        </h2>
+        <div class="body-text" data-reveal="delay-2">
+          <p>We operate at the intersection of publishing, talent management, and modern brand-building. While publishers offer essential expertise, their marketing strategies often miss the mark with today's audiences.</p>
+          <p>The Taylored Approach combines traditional media planning with digital marketing and grassroots fan engagement that fully leverages the author's platform.</p>
+          <p>We ensure marketing dollars are used effectively and that publishers and retailers support the book in ways that move the needle and drive measurable results.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ── APPROACH ───────────────────────────────────────────── -->
+  <section class="approach" id="approach" aria-labelledby="approach-heading">
+    <div class="approach-inner">
+
+      <div class="approach-header">
+        <div>
+          <p class="eyebrow" data-reveal>The Taylored Approach &#8482;</p>
+          <h2 class="section-title section-title--light" id="approach-heading" data-reveal="delay-1">
+            A Process Built<br>for the Best Sellers List
+          </h2>
+        </div>
+        <p class="approach-intro" data-reveal>
+          We manage the full process, matching clients with ghostwriters,
+          negotiating with publishers, and delivering launch strategies
+          designed for market success.
+        </p>
+      </div>
+
+      <ol class="approach-steps" aria-label="The Taylored Approach steps">
+
+        <li class="approach-step" data-reveal>
+          <div class="step-num" aria-hidden="true">01</div>
+          <div class="step-body">
+            <h3 class="step-title">Concept Development</h3>
+            <p class="step-text">We collaborate with our clients and their team to identify the strongest book concept based on brand, voice, interest, and market viability. Every project begins with the clarity that publishers and readers respond to.</p>
+          </div>
+        </li>
+
+        <li class="approach-step" data-reveal>
+          <div class="step-num" aria-hidden="true">02</div>
+          <div class="step-body">
+            <h3 class="step-title">Ghostwriter Sourcing and Management</h3>
+            <p class="step-text">We screen, vet, and negotiate with top-tier ghostwriters who specialize in high-profile projects, managing the editorial process from outline to final manuscript.</p>
+          </div>
+        </li>
+
+        <li class="approach-step" data-reveal>
+          <div class="step-num" aria-hidden="true">03</div>
+          <div class="step-body">
+            <h3 class="step-title">Publishing Strategy and Deal Negotiation</h3>
+            <p class="step-text">We secure the ideal publishing partner, traditional or hybrid, and negotiate terms that maximize value for our clients. We hold publishers and retailers accountable to their commitments to ensure every aspect supports a successful launch.</p>
+          </div>
+        </li>
+
+        <li class="approach-step" data-reveal>
+          <div class="step-num" aria-hidden="true">04</div>
+          <div class="step-body">
+            <h3 class="step-title">End-to-End Launch Execution</h3>
+            <p class="step-text">Our campaigns are designed not just to sell books but to meet the structured requirements for the New York Times Best Sellers List. This includes managing the on-sale date, distribution, targeted marketing, and media outreach.</p>
+          </div>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+
+  <!-- ── SPECIALTY ──────────────────────────────────────────── -->
+  <section class="specialty" id="specialty" aria-labelledby="specialty-heading">
+    <div class="specialty-inner">
+
+      <div class="specialty-header">
+        <div>
+          <p class="eyebrow" data-reveal>Our Specialty</p>
+          <h2 class="section-title" id="specialty-heading" data-reveal="delay-1">
+            Books That<br>Match the Author
+          </h2>
+        </div>
+        <p class="specialty-intro" data-reveal>
+          Each book type carries its own market dynamics, audience expectations,
+          and publishing requirements. We bring specific expertise and playbooks
+          to every category we work in.
+        </p>
+      </div>
+
+      <div class="specialty-grid" role="list">
+
+        <div class="specialty-cell" role="listitem" data-reveal>
+          <h3 class="specialty-cell-title">Memoir</h3>
+          <p class="specialty-cell-desc">Personal narratives that define careers and reshape public understanding of a life.</p>
+        </div>
+
+        <div class="specialty-cell" role="listitem" data-reveal="delay-1">
+          <h3 class="specialty-cell-title">Inspirational and Self-Help</h3>
+          <p class="specialty-cell-desc">Celebrity-focused personal development books built around authentic expertise and platform.</p>
+        </div>
+
+        <div class="specialty-cell" role="listitem" data-reveal="delay-2">
+          <h3 class="specialty-cell-title">Cookbooks and Lifestyle</h3>
+          <p class="specialty-cell-desc">From culinary figures to wellness voices, lifestyle books that sell beyond the bookstore.</p>
+        </div>
+
+        <div class="specialty-cell" role="listitem" data-reveal="delay-3">
+          <h3 class="specialty-cell-title">Children's Books</h3>
+          <p class="specialty-cell-desc">Illustrated titles that extend a celebrity's brand into family-forward territory.</p>
+        </div>
+
+        <div class="specialty-cell" role="listitem" data-reveal="delay-1">
+          <h3 class="specialty-cell-title">Coffee Table and Photography</h3>
+          <p class="specialty-cell-desc">Premium visual books and commemorative photography titles designed to endure.</p>
+        </div>
+
+        <div class="specialty-cell" role="listitem" data-reveal="delay-2">
+          <h3 class="specialty-cell-title">How-To and Expert Guides</h3>
+          <p class="specialty-cell-desc">Instructional titles that position talent as the definitive authority in their field.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── RESULTS ────────────────────────────────────────────── -->
+  <section class="results" id="results" aria-labelledby="results-heading">
+    <div class="results-bg-word" aria-hidden="true">RESULTS</div>
+
+    <div class="results-inner">
+      <p class="eyebrow" data-reveal>Taylored Results</p>
+
+      <blockquote class="results-pullquote" data-reveal>
+        <p>"Taylored Literary Agency was created for authors with real platforms and real stakes. We advocate for our clients at every stage — protecting the brand, pushing for the best offers, and making sure every partner does their job at the highest level."</p>
+      </blockquote>
+
+      <div class="results-body body-text" data-reveal>
+        <p>We do not just support the campaign. We run point on it, aligning every moving part with our client's long-term goals and keeping the process off their plate. That means fighting for placement, press, and positioning that actually matters while hitting all deliverables on schedule.</p>
+        <p>This is more than a book launch. It is a strategic extension of our clients' brand, and we make sure it delivers.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── CONTACT ────────────────────────────────────────────── -->
+  <section class="contact" id="contact" aria-labelledby="contact-heading">
+    <div class="contact-inner">
+
+      <div class="contact-left">
+        <p class="eyebrow" data-reveal>Start a Conversation</p>
+        <h2 class="section-title section-title--light" id="contact-heading" data-reveal="delay-1">
+          Let's Talk About<br>Your Book
+        </h2>
+        <p class="contact-note" data-reveal="delay-2">
+          If you are a public figure or work with one and are serious about
+          building a book that reaches the New York Times Best Sellers List,
+          we would like to hear from you.
+        </p>
+      </div>
+
+      <!-- Replace action with Formspree/Netlify Forms endpoint when ready -->
+      <form
+        class="contact-form"
+        id="contactForm"
+        action="mailto:info@tayloredlit.com"
+        method="POST"
+        enctype="text/plain"
+        novalidate
+        data-reveal
+        data-reveal="delay-1"
+      >
+        <div class="form-group">
+          <label class="form-label" for="name">Your Name</label>
+          <input
+            class="form-control"
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Full name"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input
+            class="form-control"
+            type="email"
+            id="email"
+            name="email"
+            placeholder="your@email.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="message">Tell us about the project</label>
+          <textarea
+            class="form-control"
+            id="message"
+            name="message"
+            placeholder="Share a brief overview of the project or what you have in mind."
+            rows="5"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Send Message</button>
+      </form>
+
+    </div>
+  </section>
+
+
+  <!-- ── FOOTER ─────────────────────────────────────────────── -->
+  <footer>
+    <img src="./Taylored Lit Logo White.avif" alt="Taylored Literary Agency" class="footer-logo">
+    <p class="footer-copy">&copy; 2026 Taylored Literary Agency</p>
+    <p class="footer-cities">LA &nbsp;&middot;&nbsp; Nashville &nbsp;&middot;&nbsp; Dallas &nbsp;&middot;&nbsp; New York</p>
+  </footer>
+
+
+  <!-- ── SCRIPTS ────────────────────────────────────────────── -->
+  <script>
+    (() => {
+      // Nav: scroll state
+      const nav = document.getElementById('mainNav');
+      const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 48);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Hero: entrance sequence
+      window.addEventListener('load', () => {
+        document.querySelector('.hero').classList.add('hero-loaded');
+      });
+
+      // Mobile nav
+      const toggle   = document.getElementById('navToggle');
+      const drawer   = document.getElementById('navDrawer');
+      const links    = drawer.querySelectorAll('.drawer-link');
+
+      const closeDrawer = () => {
+        drawer.classList.remove('is-open');
+        drawer.setAttribute('aria-hidden', 'true');
+        toggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      };
+
+      toggle.addEventListener('click', () => {
+        const isOpen = drawer.classList.toggle('is-open');
+        drawer.setAttribute('aria-hidden', String(!isOpen));
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      });
+
+      links.forEach(link => link.addEventListener('click', closeDrawer));
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+      });
+
+      // Scroll reveals with IntersectionObserver
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' });
+
+      document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+    })();
+  </script>
+
+</body>
+</html>
