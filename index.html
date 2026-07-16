@@ -20,8 +20,8 @@
       --paper-dim:  oklch(89% 0.007 58);
 
       --on-ink:     oklch(93% 0.007 54);
-      --on-ink-mid: oklch(68% 0.007 54);
-      --on-ink-dim: oklch(50% 0.007 54);
+      --on-ink-mid: oklch(88% 0.006 54);
+      --on-ink-dim: oklch(80% 0.006 54);
       --on-paper:   oklch(13% 0.009 48);
       --on-paper-mid: oklch(36% 0.008 48);
       --on-paper-dim: oklch(52% 0.007 48);
@@ -149,16 +149,16 @@
     .nav-links a:hover { opacity: 1; }
 
     .nav-cta {
-      font-size: 0.7rem;
+      font-size: 0.82rem;
       font-weight: 500;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--on-ink);
-      border: 1px solid oklch(45% 0.007 54);
-      padding: 10px 22px;
-      transition: border-color 200ms, color 200ms;
+      color: var(--ink);
+      background: var(--accent);
+      padding: 15px 38px;
+      transition: background 240ms var(--ease-quart);
     }
-    .nav-cta:hover { border-color: var(--on-ink); }
+    .nav-cta:hover { background: var(--accent-hi); }
 
     /* Mobile toggle */
     .nav-toggle {
@@ -663,6 +663,9 @@
     }
     .btn-submit:hover { background: var(--ink-raised); }
 
+    /* ─── CONTACT (temporarily hidden) ──────────────────────── */
+    #contact { display: none; }
+
     /* ─── FOOTER ─────────────────────────────────────────────── */
     footer {
       background: var(--ink);
@@ -675,7 +678,7 @@
       gap: 20px;
     }
 
-    .footer-logo { height: 26px; width: auto; }
+    .footer-logo { height: 40px; width: auto; }
 
     .footer-copy {
       font-size: 0.68rem;
